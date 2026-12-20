@@ -79,6 +79,9 @@ public class BookingService {
 
         booking.setTransaction(transaction);
         user.getBookings().add(booking);
+        for (ShowSeat ss : showSeatList) {
+            ss.setBooking(booking);
+        }
         bookingRepo.save(booking);
 
         InitiatePaymentResponseDTO response = new InitiatePaymentResponseDTO();
